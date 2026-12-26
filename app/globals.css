@@ -1,0 +1,35 @@
+:root { color-scheme: light dark; --line: #8884; --accent: #5b5bd6; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px/1.5 system-ui, sans-serif; }
+main { max-width: 760px; margin: 0 auto; padding: 24px 16px 64px; }
+h1 { margin: 0; } h2 { font-size: 17px; }
+a { color: var(--accent); }
+form { display: flex; flex-wrap: wrap; gap: 8px; }
+form > input { flex: 1; min-width: 200px; }
+input, button { font: inherit; padding: 8px 12px; border-radius: 8px; border: 1px solid var(--line); }
+button { cursor: pointer; } button:disabled { opacity: .5; cursor: default; }
+form > button, nav button.on { background: var(--accent); color: #fff; }
+.checks { width: 100%; display: flex; gap: 16px; text-transform: capitalize; }
+nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 20px 0; }
+article { border: 1px solid var(--line); border-radius: 10px; padding: 12px; margin: 8px 0; overflow-wrap: anywhere; }
+.row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.stats div { border: 1px solid var(--line); border-radius: 10px; padding: 12px; }
+.stats b { display: block; font-size: 24px; }
+.muted { opacity: .65; font-size: 13px; }
+.tag { font-size: 12px; border: 1px solid var(--line); border-radius: 99px; padding: 1px 8px; }
+.warn { border: 1px solid #d9930066; background: #d9930018; border-radius: 8px; padding: 8px 12px; }
+blockquote { margin: 8px 0; padding-left: 12px; border-left: 3px solid var(--accent); }
+header { border-radius: 16px; padding: 24px; background: linear-gradient(135deg, #5b5bd633, #d65b9b22); }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
+button.tag { border-radius: 99px; padding: 3px 12px; }
+.stats { grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); }
+.bar { display: grid; grid-template-columns: 80px 1fr 56px; gap: 8px; align-items: center; text-transform: capitalize; margin: 6px 0; }
+.bar i { background: var(--line); border-radius: 99px; height: 10px; overflow: hidden; }
+.bar b { display: block; height: 100%; background: var(--accent); }
+pre { white-space: pre-wrap; font: inherit; }
+table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+th, td { border: 1px solid var(--line); padding: 8px; text-align: left; vertical-align: top; overflow-wrap: anywhere; }
+.pulse { animation: pulse 1.5s infinite; } @keyframes pulse { 50% { opacity: .4; } }
+.video { display: block; width: 100%; max-width: 360px; aspect-ratio: 16 / 9; margin-top: 8px; border: 0; border-radius: 8px; background: center / cover; }
+button.video { color: #fff; font-size: 40px; text-shadow: 0 0 8px #000; }
