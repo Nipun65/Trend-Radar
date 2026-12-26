@@ -1,5 +1,5 @@
-export type Platform = 'reddit' | 'youtube' | 'tiktok';
-export const PLATFORMS: Platform[] = ['reddit', 'youtube', 'tiktok'];
+export type Platform = 'reddit' | 'youtube' 
+export const PLATFORMS: Platform[] = ['reddit', 'youtube'];
 export type Item = { platform: Platform; title: string; url: string; author: string; score: number; comments: number };
 export type Hook = { platform: Platform; title: string; url: string; hook: string };
 export type Comment = { id: number; platform: Platform; text: string; url: string };

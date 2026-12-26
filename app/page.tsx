@@ -63,7 +63,7 @@ export default function Home() {
     <main>
       <header>
         <h1>Trend Radar</h1>
-        <p>Turn Reddit, YouTube and TikTok conversations into pain points, content and product ideas.</p>
+        <p>Turn Reddit, YouTube conversations into pain points, content and product ideas.</p>
         <form onSubmit={(e) => { e.preventDefault(); search(topic); }}>
           <input value={topic} onChange={(e) => setTopic(e.target.value)} placeholder="What do you want to research?" maxLength={80} aria-label="Topic" />
           <button disabled={loading}>{loading ? 'Researching…' : 'Research'}</button>

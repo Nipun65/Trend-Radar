@@ -6,7 +6,7 @@ import { PLATFORMS, emptyAnalysis, type Comment, type Creator, type Hook, type I
 const profile: Record<Platform, (n: string) => string> = {
   reddit: (n) => `https://www.reddit.com/user/${encodeURIComponent(n.replace(/^u\//, ''))}`,
   youtube: (n) => `https://www.youtube.com/results?search_query=${encodeURIComponent(n)}`,
-  tiktok: (n) => `https://www.tiktok.com/@${encodeURIComponent(n.replace(/^@/, ''))}`,
+  // tiktok: (n) => `https://www.tiktok.com/@${encodeURIComponent(n.replace(/^@/, ''))}`,
 };
 
 export async function research(topic: string): Promise<Report> {
@@ -26,7 +26,7 @@ export async function research(topic: string): Promise<Report> {
 
   const items: Item[] = [];
   for (const p of PLATFORMS) {
-    items.push(...await attempt(`${p} search`, async () => toItems(p, await call(`/free/${p}/search`, { query: topic, limit: p === 'tiktok' ? 20 : 10 })), []));
+    items.push(...await attempt(`${p} search`, async () => toItems(p, await call(`/free/${p}/search`, { query: topic, limit: p === 'youtube' ? 10 : 10 })), []));
   }
   if (!items.length && !pending.length) throw new Error(warnings[0] || 'No results found. Try a broader topic.');
 
@@ -50,7 +50,7 @@ export async function research(topic: string): Promise<Report> {
         seen.add(text);
         quotes.push({ id: quotes.length + 1, platform: p, text, url: item.url });
       }
-      if (p !== 'reddit') {
+      if (p === 'youtube') {
         const t = await attempt(`${p} transcript`, async () => toTranscript(await call(`/free/${p}/transcript`, { video: item.url })), '');
         const hook = t.split(/(?<=[.!?])\s+/).slice(0, 2).join(' ').slice(0, 220);
         if (hook) hooks.push({ platform: p, title: item.title, url: item.url, hook });

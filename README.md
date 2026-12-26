@@ -1,6 +1,6 @@
 # Trend Radar
 
-Social research dashboard: search a topic on Reddit, YouTube and TikTok and get pain points, audience insights, content and product ideas.
+Social research dashboard: search a topic on Reddit, YouTube and get pain points, audience insights, content and product ideas.
 
 ## Features
 - Overview with AI summary, sentiment and platform charts
