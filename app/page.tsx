@@ -3,9 +3,9 @@ import { useEffect, useState } from 'react';
 import type { Report } from '@/lib/types';
 import { download, toMarkdown } from '@/lib/export';
 import { post } from '@/components/ui';
-import { Ask, Audience, Calendar, Creators, Overview, PainPoints, Saved, Studio, Trends } from '@/components/tabs';
+import { Audience, Creators, Overview, PainPoints, Saved, Studio, Trends } from '@/components/tabs';
 
-const VIEWS = { Overview, 'Pain points': PainPoints, Trends, Audience, Studio, Calendar, Creators, Ask };
+const VIEWS = { Overview, Trends, Audience, Studio, Creators,'Pain points': PainPoints, };
 type Tab = keyof typeof VIEWS | 'Saved';
 const STORE = 'trend-radar-saved';
 const EXAMPLES = ['AI coding tools', 'Job search apps', 'Personal finance', 'React.js'];

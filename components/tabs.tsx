@@ -108,41 +108,41 @@ export function Studio({ r }: { r: Report }) {
   );
 }
 
-export function Calendar({ r }: { r: Report }) {
-  return (
-    <>
-      <button onClick={() => download('content-calendar.csv', toCsv(r), 'text/csv')}>Download CSV</button>
-      {r.calendar.map((d, i) => <article key={i}><span className="tag">Day {d.day}</span> <span className="tag">{d.platform}</span> <b>{d.title}</b><div className="muted">{d.goal}</div></article>)}
-    </>
-  );
-}
+// export function Calendar({ r }: { r: Report }) {
+//   return (
+//     <>
+//       <button onClick={() => download('content-calendar.csv', toCsv(r), 'text/csv')}>Download CSV</button>
+//       {r.calendar.map((d, i) => <article key={i}><span className="tag">Day {d.day}</span> <span className="tag">{d.platform}</span> <b>{d.title}</b><div className="muted">{d.goal}</div></article>)}
+//     </>
+//   );
+// }
 
 export function Creators({ r }: { r: Report }) {
   return <>{r.creators.map((c, i) => <article key={i}><span className="tag">{c.platform}</span> <Link url={c.url}>{c.name}</Link><div className="muted">{c.posts} result(s) · {fmt(c.engagement)} engagement</div></article>)}</>;
 }
 
-export function Ask({ r }: { r: Report }) {
-  const [q, setQ] = useState('');
-  const [log, setLog] = useState<{ q: string; a: string }[]>([]);
-  const [busy, setBusy] = useState(false);
-  async function ask(e: React.FormEvent) {
-    e.preventDefault();
-    if (!q.trim()) return;
-    setBusy(true);
-    let a: string;
-    try {
-      const data = { question: q, topic: r.topic, summary: r.summary, painPoints: r.painPoints, themes: r.themes, comments: r.quotes.slice(0, 60).map((c) => c.text.slice(0, 200)) };
-      a = (await post('/api/action', { kind: 'ask', data })).text;
-    } catch (err) { a = (err as Error).message; }
-    setLog([...log, { q, a }]); setQ(''); setBusy(false);
-  }
-  return (
-    <>
-      {log.map((m, i) => <article key={i}><b>{m.q}</b><pre>{m.a}</pre></article>)}
-      <form onSubmit={ask}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="What would people pay to fix?" maxLength={300} /><button disabled={busy}>{busy ? 'Thinking…' : 'Ask'}</button></form>
-    </>
-  );
-}
+// export function Ask({ r }: { r: Report }) {
+//   const [q, setQ] = useState('');
+//   const [log, setLog] = useState<{ q: string; a: string }[]>([]);
+//   const [busy, setBusy] = useState(false);
+//   async function ask(e: React.FormEvent) {
+//     e.preventDefault();
+//     if (!q.trim()) return;
+//     setBusy(true);
+//     let a: string;
+//     try {
+//       const data = { question: q, topic: r.topic, summary: r.summary, painPoints: r.painPoints, themes: r.themes, comments: r.quotes.slice(0, 60).map((c) => c.text.slice(0, 200)) };
+//       a = (await post('/api/action', { kind: 'ask', data })).text;
+//     } catch (err) { a = (err as Error).message; }
+//     setLog([...log, { q, a }]); setQ(''); setBusy(false);
+//   }
+//   return (
+//     <>
+//       {log.map((m, i) => <article key={i}><b>{m.q}</b><pre>{m.a}</pre></article>)}
+//       {/* <form onSubmit={ask}><input value={q} onChange={(e) => setQ(e.target.value)} placeholder="What would people pay to fix?" maxLength={300} /><button disabled={busy}>{busy ? 'Thinking…' : 'Ask'}</button></form> */}
+//     </>
+//   );
+// }
 
 export function Saved({ saved, onOpen, onDelete }: { saved: Report[]; onOpen: (r: Report) => void; onDelete: (r: Report) => void }) {
   const [picked, setPicked] = useState<string[]>([]);
